@@ -1,20 +1,21 @@
-"Pass or Activity Name","What It Includes","Code","Early Bird (By 4/1)","Pre-Registration (By 5/13)","At the door"
-"All Access Pass","All festival activities.","ALL","$600","$650","$700"
-"Everything But Seminars Pass","All activities, except those labeled 'Seminar.'","EBS","$500","$550","$600"
-"Seminar on Conscious Improvisation with Rino & Graziella","The three-class seminar on Conscious Improvisation, taught by Rino & Graziella.","ImpSem","$140","$150","$160"
-"Seminar on References for Musical Interpretation with Octavio & Carolina","The four-class seminar on Musical Interpretation taught by Octavio & Carolina.","MusSem","$180","$195","$210"
-"Milongas, Practicas, Concerts, Lectures + 4 Workshops Pass","All milongas, practicas, concerts and lectures, plus choice of 4 workshops.","MPCL+","$400","$450","$500"
-"Milongas & Practicas Pass","All 4 milongas and 3 practicas.","M&P","$220","$240","$260"
-"Concerts & Lectures Pass","All concerts and lectures.","C&L","$170","$180","$190"
-"Beginner Pass","Four beginner workshops, plus milongas, practicas, concerts, lectures and some additional workshops.","BegPass","$160","$180","$200"
-"Beginner Track","Four beginner workshops.","BegTrack","$100","$120","$140"
-"Friday Pass","All Friday activities.","Friday","$170","$180","$190"
-"Saturday Pass","All Saturday activities EXCEPT seminars.","Saturday","$180","$190","$200"
-"Sunday Pass","All Sunday activities EXCEPT seminars.","Sunday","$180","$190","$200"
-"Monday Pass","All Monday activities EXCEPT seminars.","Monday","$170","$180","$190"
-"Single workshop","Any single workshop, EXCEPT seminar sessions and beginner workshops.","","$45","$50","$55"
-"Single beginner workshop","Any beginner workshop.","","$35","$40","$45"
-"Single practica","Any practica.","","$25","$27","$30"
-"Single concert","Any concert.","","$40","$45","$50"
-"Single lecture","Any lecture.","","$30","$35","$40"
-"Single milonga (limited number available)","Any milonga.","","$65","$65","$70"
+﻿Pass or Activity Name,What It Includes,Code,Early Bird (By 3/31),Pre-Registration (By 5/21),At the door
+Full Festival Pass,"All festival activities, including both seminars. Full Pass holders should select their workshops in advance to save their space.",FULL,600,650,700
+Everything But Seminars Pass,All activities except those labeled “Seminar.”,EBS,500,550,600
+Festival Half Pass,"All milongas, practicas, concerts, lectures and masterclasses, plus a choice of 6 workshops. (Seminar sessions may not be chosen as workshops.)",HALF,450,500,550
+Beginner Pass,"Four beginner workshops, plus all milongas, practicas, concerts and lectures. For those who have been dancing tango two years or less.",BEG,180,200,220
+“Creating Connection” Seminar with Cecilia García & Serkan Gokcesu,The three-class seminar. Sold as a whole seminar only.,CC-SEM,150,160,170
+“A Journey Through Sacadas” Seminar with Pablo & Emilie,The three-class seminar. Sold as a whole seminar only.,JS-SEM,150,160,170
+Milongas & Practicas Pass,All milongas and practicas.,M&P,240,260,280
+"Concerts, Lectures & Masterclasses Pass","3 concerts, 2 lectures and 2 masterclasses.",CLM,200,220,240
+Beginner Track,The four beginner classes only.,TRACK,110,130,150
+Friday Pass,All Friday activities.,FRI,140,160,180
+Saturday Pass,"All Saturday activities, except seminars.",SAT,200,220,240
+Sunday Pass,"All Sunday activities, except seminars.",SUN,200,220,240
+Monday Pass,"All Monday activities, except seminars.",MON,180,200,220
+Single workshop,Any intermediate or advanced workshop (not seminar sessions).,,50,55,60
+Single beginner workshop,Any beginner workshop.,,35,40,45
+Single concert,Any concert.,,45,50,55
+Single lecture,Any lecture.,,30,35,40
+Single masterclass,Any masterclass.,,45,50,55
+Single practica,Any practica.,,25,30,35
+Single milonga,Any milonga. Only a limited number of single tickets for the Saturday milonga.,,65,70,75

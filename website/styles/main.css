@@ -749,3 +749,30 @@ img {
   max-width: 100%;
   height: auto;
 }
+
+/* Draft placeholders for missing 2027 info: remove before publishing */
+.needs-info {
+  background: #fff3b0;
+  border: 2px dashed #c9a400;
+  padding: 8px 12px;
+  color: #5a4600;
+}
+
+.schedule-passes {
+  font-size: 0.9em;
+  color: #555;
+}
+
+.schedule-notice {
+  margin-bottom: 1em;
+}
+
+/* 2027 festival banner as page header: show the whole banner, uncropped */
+#hero-image.hero-banner {
+  height: auto;
+}
+
+#hero-image.hero-banner img {
+  height: auto;
+  display: block;
+}
