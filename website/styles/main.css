@@ -1047,6 +1047,10 @@ img {
   padding: 40px 0 10px;
 }
 
+.sched-day:first-of-type {
+  padding-top: 20px;
+}
+
 .sched-day + .sched-day {
   border-top: 1px solid #c4c4c4;
 }
