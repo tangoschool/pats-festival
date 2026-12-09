@@ -515,13 +515,16 @@ main {
   line-height: 1.2;
 }
 
+/* Site-wide subheader: bold, a step below the page headline.
+   Used under headlines on content pages and on the homepage intro. */
+.subhead,
 #content .subhead {
   color: #231f20;
   margin: 0 auto 0.4rem;
   max-width: 900px;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  line-height: 1.334;
+  line-height: 1.35;
 }
 
 #content .body-content {
@@ -587,13 +590,9 @@ main {
   margin: 0 0 0.7rem;
 }
 
-.home-intro .home-intro-subhead {
+.home-intro .subhead {
   max-width: 800px;
-  margin: 0 auto 1rem;
-  font-size: 1.5rem;
-  line-height: 1.35;
-  font-weight: 700;
-  color: #231f20;
+  margin-bottom: 1rem;
 }
 
 .home-intro p {
@@ -729,8 +728,9 @@ main {
     font-size: 2rem;
   }
 
+  .subhead,
   #content .subhead {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
   }
 
   .home-intro h1 {
