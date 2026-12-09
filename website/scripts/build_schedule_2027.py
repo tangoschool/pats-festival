@@ -5,16 +5,21 @@ Run from the pats-festival folder:  python website/scripts/build_schedule_2027.p
 Re-run it whenever the spreadsheet changes. It rewrites only the part of
 website/complete-schedule/index.html between the SCHEDULE START and
 SCHEDULE END comments (header, menu and footer stay as they are) and writes
-website/complete-schedule/schedule.csv.
+website/complete-schedule/schedule.pdf, a printable copy of the page
+(made by printing the page with Chrome or Edge in the background).
 
 Each spreadsheet cell reads like "3:15-4:30 pm: WORKSHOP - Title. Description.
 - Teachers (Level)". The script splits that into time, kind of activity,
 title, teachers, level and description, and lays each day out as a list of
 time slots, with classes that happen at the same time side by side.
 """
-import csv
+import functools
 import html
+import http.server
 import re
+import subprocess
+import tempfile
+import threading
 from pathlib import Path
 
 import openpyxl
@@ -23,7 +28,10 @@ XLSX = Path(r"C:\Users\Meredith K\Documents\1. Philadelphia Tango School\Philade
             r"\2027 Festival\Claude Collaboration\2027 Festival Schedule (draft) (2).xlsx")
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "complete-schedule" / "index.html"
-CSV_OUT = ROOT / "complete-schedule" / "schedule.csv"
+PDF_OUT = ROOT / "complete-schedule" / "schedule.pdf"
+BROWSERS = [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+            r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"]
 
 ROOMS = ["Ballroom", "Middle Hall", "Café"]
 
@@ -214,7 +222,7 @@ def card(ev, room, show_time):
 
 def main():
     ws = openpyxl.load_workbook(XLSX, data_only=True)["Schedule"]
-    days, csv_rows = [], []
+    days = []
     for r in ws.iter_rows(min_row=4, values_only=True):
         cells = [("" if c is None else str(c)).strip().replace("\r\n", "\n") for c in r[:3]]
         for i, c in enumerate(cells):
@@ -227,9 +235,7 @@ def main():
         if first in ("FRIDAY", "SATURDAY", "SUNDAY", "MONDAY"):
             name = cells[0].title().replace(", ", ", ")
             days.append({"name": name, "id": first.lower(), "cafe": "", "events": []})
-            csv_rows.append([cells[0], "", ""])
             continue
-        csv_rows.append(cells)
         for room, c in zip(ROOMS, cells):
             if not c:
                 continue
@@ -241,13 +247,9 @@ def main():
                 raise SystemExit(f"Could not read this cell: {c!r}")
             days[-1]["events"].append((room, ev))
 
-    with CSV_OUT.open("w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f)
-        w.writerow(ROOMS)
-        w.writerows(csv_rows)
-
     # Day navigation
     nav = "\n".join(f'    <a href="#{d["id"]}">{html.escape(d["name"].split(",")[0])}</a>' for d in days)
+    nav += '\n    <a class="sched-nav-download" href="/complete-schedule/schedule.pdf" download>Download PDF</a>'
     parts = [f'<nav class="sched-nav" aria-label="Festival days">\n{nav}\n</nav>']
 
     for d in days:
@@ -283,7 +285,37 @@ def main():
     if n != 1:
         raise SystemExit("SCHEDULE START/END markers not found in the page")
     PAGE.write_text(page, encoding="utf-8", newline="\n")
-    print(f"Wrote {sum(len(d['events']) for d in days)} events over {len(days)} days to {PAGE} and {CSV_OUT}")
+    print(f"Wrote {sum(len(d['events']) for d in days)} events over {len(days)} days to {PAGE}")
+    make_pdf()
+
+
+def make_pdf():
+    """Print the schedule page to PDF with headless Chrome or Edge.
+
+    The site uses root-relative links (/styles/main.css), so the page is
+    served from a small temporary local web server while it prints. The
+    print styles in main.css hide the header, menu, banner and footer.
+    """
+    browser = next((b for b in BROWSERS if Path(b).exists()), None)
+    if not browser:
+        print("No Chrome or Edge found: schedule.pdf was NOT updated")
+        return
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+    handler = functools.partial(Quiet, directory=str(ROOT))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_address[1]}/complete-schedule/"
+    try:
+        with tempfile.TemporaryDirectory() as profile:
+            subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-first-run",
+                            f"--user-data-dir={profile}", "--no-pdf-header-footer",
+                            "--virtual-time-budget=5000", f"--print-to-pdf={PDF_OUT}", url],
+                           check=True, capture_output=True, timeout=120)
+    finally:
+        server.shutdown()
+    print(f"Wrote {PDF_OUT}")
 
 
 if __name__ == "__main__":

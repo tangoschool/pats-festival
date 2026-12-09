@@ -1168,10 +1168,10 @@ img {
 }
 
 
-.schedule-download {
-  text-align: center;
-  margin: 0 0 10px;
-  font-size: 0.9rem;
+/* The PDF download sits at the end of the day buttons, filled in red */
+.sched-nav a.sched-nav-download {
+  background: var(--color-primary);
+  color: white;
 }
 
 @media (max-width: 900px) {
@@ -1259,3 +1259,46 @@ img {
   color: #231f20;
 }
 
+
+/* ============================================
+   PRINTING (used for the schedule PDF, and when anyone prints a page)
+   Hide the site chrome and keep the card colors.
+   ============================================ */
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+
+  #header,
+  #menu-drawer,
+  #hero-image,
+  #footer,
+  .sched-nav {
+    display: none !important;
+  }
+
+  html, body {
+    font-size: 12px;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .content-inner {
+    padding: 0;
+  }
+
+  .sched-day + .sched-day {
+    break-before: page;
+    border-top: 0;
+  }
+
+  .sched-slot,
+  .sched-event {
+    break-inside: avoid;
+  }
+}
