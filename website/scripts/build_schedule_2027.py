@@ -4,7 +4,8 @@
 Run from the pats-festival folder:  python website/scripts/build_schedule_2027.py
 Re-run it whenever the spreadsheet changes. It rewrites only the part of
 website/complete-schedule/index.html between the SCHEDULE START and
-SCHEDULE END comments (header, menu and footer stay as they are) and writes
+SCHEDULE END comments (header, menu and footer stay as they are), fills the
+activity list on /for-non-dancers/ (between NONDANCERS START and END), and writes
 website/complete-schedule/schedule.pdf, a printable copy of the page
 (made by printing the page with Chrome or Edge in the background).
 
@@ -37,6 +38,7 @@ ROOMS = ["Ballroom", "Middle Hall", "Café"]
 
 # Text fixes applied to the spreadsheet text before it goes on the site.
 FIXES = [
+    ("TANGO VOCALS EXPERIENTIAL WORKSHOP", "Masterclass for Tango Singers"),
     ('Jose "Pepe Colangelo"', 'José “Pepe” Colángelo'),
     ('Jose "Pepe" Colangelo', 'José “Pepe” Colángelo'),
     ("José “Pepe” Colangelo", "José “Pepe” Colángelo"),
@@ -220,6 +222,58 @@ def card(ev, room, show_time):
     return "\n".join(out)
 
 
+def render_days(days, keep=None, show_cafe=True):
+    """Lay out each day as time slots of cards. keep: only these kinds (css names)."""
+    parts = []
+    for d in days:
+        # Group events that start at the same time into one slot
+        slots = []
+        for room, ev in d["events"]:
+            if keep and ev["css"] not in keep:
+                continue
+            if slots and slots[-1]["start"] == ev["start"]:
+                slots[-1]["items"].append((room, ev))
+            else:
+                slots.append({"start": ev["start"], "items": [(room, ev)]})
+        if not slots:
+            continue
+        cafe = "" if not show_cafe else f'<p class="sched-cafe">Café open {html.escape(d["cafe"])}</p>' if d["cafe"] else ""
+        body = []
+        for s in slots:
+            times = {ev["time"] for _, ev in s["items"]}
+            same = len(times) == 1
+            label = next(iter(times)) if same else s["start"] + (" pm" if "pm" in next(iter(times)) and "m" not in s["start"] else "")
+            evening = all(ev["css"] in ("milonga", "concert") for _, ev in s["items"]) and len(s["items"]) == 1
+            cards = "\n".join(card(ev, room, not same) for room, ev in s["items"])
+            body.append(
+                f'<div class="sched-slot{" sched-slot-evening" if evening else ""}">\n'
+                f'<div class="sched-time">{html.escape(label)}</div>\n'
+                f'<div class="sched-events sched-events-{len(s["items"])}">\n{cards}\n</div>\n</div>')
+        parts.append(
+            f'<section class="sched-day" id="{d["id"]}">\n'
+            f'<div class="sched-day-head"><h2 class="sched-day-title">{html.escape(d["name"])}</h2>{cafe}</div>\n'
+            + "\n".join(body) + "\n</section>")
+
+    return parts
+
+
+# Kinds of activity listed on the For Non-Dancers page
+NON_DANCER_KINDS = {"lecture", "masterclass", "talk", "concert", "milonga"}
+NON_DANCERS = ROOT / "for-non-dancers" / "index.html"
+
+
+def write_non_dancers(days):
+    block = "\n".join(render_days(days, NON_DANCER_KINDS, show_cafe=False))
+    page = NON_DANCERS.read_text(encoding="utf-8")
+    page, n = re.subn(r"<!-- NONDANCERS START -->.*?<!-- NONDANCERS END -->",
+                      lambda m: "<!-- NONDANCERS START -->\n" + block + "\n<!-- NONDANCERS END -->",
+                      page, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit("NONDANCERS START/END markers not found in the For Non-Dancers page")
+    NON_DANCERS.write_text(page, encoding="utf-8", newline="\n")
+    print(f"Wrote {NON_DANCERS}")
+
+
 def main():
     ws = openpyxl.load_workbook(XLSX, data_only=True)["Schedule"]
     days = []
@@ -252,30 +306,7 @@ def main():
     nav += '\n    <a class="sched-nav-download" href="/complete-schedule/schedule.pdf" download>Download PDF</a>'
     parts = [f'<nav class="sched-nav" aria-label="Festival days">\n{nav}\n</nav>']
 
-    for d in days:
-        # Group events that start at the same time into one slot
-        slots = []
-        for room, ev in d["events"]:
-            if slots and slots[-1]["start"] == ev["start"]:
-                slots[-1]["items"].append((room, ev))
-            else:
-                slots.append({"start": ev["start"], "items": [(room, ev)]})
-        cafe = f'<p class="sched-cafe">Café open {html.escape(d["cafe"])}</p>' if d["cafe"] else ""
-        body = []
-        for s in slots:
-            times = {ev["time"] for _, ev in s["items"]}
-            same = len(times) == 1
-            label = next(iter(times)) if same else s["start"] + (" pm" if "pm" in next(iter(times)) and "m" not in s["start"] else "")
-            evening = all(ev["css"] in ("milonga", "concert") for _, ev in s["items"]) and len(s["items"]) == 1
-            cards = "\n".join(card(ev, room, not same) for room, ev in s["items"])
-            body.append(
-                f'<div class="sched-slot{" sched-slot-evening" if evening else ""}">\n'
-                f'<div class="sched-time">{html.escape(label)}</div>\n'
-                f'<div class="sched-events sched-events-{len(s["items"])}">\n{cards}\n</div>\n</div>')
-        parts.append(
-            f'<section class="sched-day" id="{d["id"]}">\n'
-            f'<div class="sched-day-head"><h2 class="sched-day-title">{html.escape(d["name"])}</h2>{cafe}</div>\n'
-            + "\n".join(body) + "\n</section>")
+    parts += render_days(days)
 
     block = "\n".join(parts)
     page = PAGE.read_text(encoding="utf-8")
@@ -286,6 +317,7 @@ def main():
         raise SystemExit("SCHEDULE START/END markers not found in the page")
     PAGE.write_text(page, encoding="utf-8", newline="\n")
     print(f"Wrote {sum(len(d['events']) for d in days)} events over {len(days)} days to {PAGE}")
+    write_non_dancers(days)
     make_pdf()
 
 
