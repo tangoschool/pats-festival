@@ -33,7 +33,7 @@ PASSES = [
          "workshop", (450, 500, 550)),
     ]),
     ("For Beginners",
-     '<strong>The best deal of the festival. Only available for purchase by those who have been dancing tango less than two years.</strong> See the <a href="/absolute-beginner-track/">Beginner Track</a>.', [
+     '<strong>The best deal of the festival. Exclusively for dancers in their first two years of tango.</strong> See the <a href="/absolute-beginner-track/">Beginner Track</a>.', [
         ("Beginner Pass",
          "Four beginner workshops, plus all milongas, practicas, concerts and lectures.",
          "beginner", (180, 200, 220)),
