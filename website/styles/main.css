@@ -452,7 +452,8 @@ main {
 /* Hero Image (Detail Pages) */
 #hero-image {
   width: 100%;
-  height: 50vh;
+  /* One banner height on every inner page (the homepage slider is separate) */
+  height: clamp(220px, 36vw, 460px);
   position: relative;
   overflow: hidden;
 }
@@ -760,9 +761,6 @@ main {
     font-size: 1.6rem;
   }
 
-  #hero-image {
-    height: 40vh;
-  }
 }
 
 /* Tables */
@@ -980,15 +978,6 @@ img {
   margin-bottom: 1em;
 }
 
-/* 2027 festival banner as page header: show the whole banner, uncropped */
-#hero-image.hero-banner {
-  height: auto;
-}
-
-#hero-image.hero-banner img {
-  height: auto;
-  display: block;
-}
 
 /* ============================================
    COMPLETE SCHEDULE PAGE (built by scripts/build_schedule_2027.py)
