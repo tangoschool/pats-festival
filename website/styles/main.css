@@ -373,6 +373,8 @@ main {
 #slider {
   width: 100%;
   height: 60vh;
+  /* Leave room so the homepage intro also fits on the first screen */
+  height: min(60vh, max(320px, calc(100vh - var(--header-height) - 320px)));
   position: relative;
   overflow: hidden;
 }
@@ -578,33 +580,42 @@ main {
   font-weight: 700;
 }
 
-/* Homepage: full-width festival description above the teasers */
+/* Homepage: full-width festival description above the teasers. Kept
+   compact so the slider and this text fit on one typical laptop screen. */
 .home-intro {
   text-align: center;
-  padding: 10px 0 0;
+  padding: 0;
+  margin-top: -10px;
 }
 
 .home-intro h1 {
   color: var(--color-primary);
   font-size: 2rem;
   line-height: 1.2;
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.25rem;
+}
+
+.home-intro p {
+  max-width: 1000px;
+  margin: 0 auto;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .home-intro .home-intro-dates {
   font-size: 1.3rem;
   font-weight: 700;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto 0.9rem;
 }
 
 .home-intro .home-intro-cta {
-  margin-top: 1rem;
+  margin-top: 0.6rem;
   font-weight: 500;
 }
 
 .home-intro .subhead {
-  max-width: 800px;
-  margin-bottom: 1rem;
+  max-width: 900px;
+  margin-bottom: 0.6rem;
 }
 
 .home-intro p {
