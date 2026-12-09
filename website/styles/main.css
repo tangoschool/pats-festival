@@ -1122,17 +1122,6 @@ img {
 .sched-lecture     { --accent: #c2410c; --tint: #fdf2ec; }
 .sched-milonga     { --accent: #b0176e; --tint: #fcecf5; }
 
-/* Milongas are the heart of the festival: a richer card */
-.sched-event.sched-milonga {
-  background: linear-gradient(120deg, #fbe4f1 0%, #fdf3f9 60%, #fff 100%);
-  border-left-width: 7px;
-  box-shadow: 0 2px 10px rgba(176, 23, 110, 0.15);
-}
-
-#content .body-content .sched-milonga .sched-title {
-  color: #b0176e;
-  font-size: 1.3rem;
-}
 
 .sched-meta {
   display: flex;
@@ -1184,10 +1173,6 @@ img {
   color: #555;
 }
 
-/* Evening concerts and milongas: a touch more presence */
-.sched-slot-evening .sched-event {
-  padding: 16px 20px 18px;
-}
 
 .schedule-download {
   text-align: center;
