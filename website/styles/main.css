@@ -1120,7 +1120,19 @@ img {
 .sched-concert     { --accent: #c48a00; --tint: #fdf7e8; }
 .sched-talk        { --accent: #7a5a3a; --tint: #f7f2ed; }
 .sched-lecture     { --accent: #c2410c; --tint: #fdf2ec; }
-.sched-milonga     { --accent: #191717; --tint: #f1f0f0; }
+.sched-milonga     { --accent: #b0176e; --tint: #fcecf5; }
+
+/* Milongas are the heart of the festival: a richer card */
+.sched-event.sched-milonga {
+  background: linear-gradient(120deg, #fbe4f1 0%, #fdf3f9 60%, #fff 100%);
+  border-left-width: 7px;
+  box-shadow: 0 2px 10px rgba(176, 23, 110, 0.15);
+}
+
+#content .body-content .sched-milonga .sched-title {
+  color: #b0176e;
+  font-size: 1.3rem;
+}
 
 .sched-meta {
   display: flex;
