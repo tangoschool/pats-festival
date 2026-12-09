@@ -2,9 +2,15 @@
 """Rebuild /complete-schedule/ from the 2027 draft schedule spreadsheet.
 
 Run from the pats-festival folder:  python website/scripts/build_schedule_2027.py
-Re-run it whenever the spreadsheet changes. It rewrites only the table inside
-website/complete-schedule/index.html (header, menu and footer stay as they are)
-and writes website/complete-schedule/schedule.csv.
+Re-run it whenever the spreadsheet changes. It rewrites only the part of
+website/complete-schedule/index.html between the SCHEDULE START and
+SCHEDULE END comments (header, menu and footer stay as they are) and writes
+website/complete-schedule/schedule.csv.
+
+Each spreadsheet cell reads like "3:15-4:30 pm: WORKSHOP - Title. Description.
+- Teachers (Level)". The script splits that into time, kind of activity,
+title, teachers, level and description, and lays each day out as a list of
+time slots, with classes that happen at the same time side by side.
 """
 import csv
 import html
@@ -19,59 +25,190 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "complete-schedule" / "index.html"
 CSV_OUT = ROOT / "complete-schedule" / "schedule.csv"
 
-DAYS = {"FRIDAY": "FRI", "SATURDAY": "SAT", "SUNDAY": "SUN", "MONDAY": "MON"}
+ROOMS = ["Ballroom", "Middle Hall", "Café"]
 
 # Text fixes applied to the spreadsheet text before it goes on the site.
 FIXES = [
     (" & La Luli", ""),  # removed from the site at Meredith's request
-    ('Jose "Pepe Colangelo"', 'Jose "Pepe" Colangelo'),
-    ("by the Jose", "by Jose"),
+    ('Jose "Pepe Colangelo"', 'José “Pepe” Colángelo'),
+    ('Jose "Pepe" Colangelo', 'José “Pepe” Colángelo'),
+    ("José “Pepe” Colangelo", "José “Pepe” Colángelo"),
+    ("Jos\u00e9 \u201cPepe\u201d Colangelo", "José “Pepe” Colángelo"),
+    ("JOSE PEPE COLANGELO", "José “Pepe” Colángelo"),
+    ("by the José", "by José"),
+    ("Int. & up", "Int. & Up"),
+    ("Int. & Up.", "Int. & Up"),
 ]
 
+# Kinds of activity, how they are labeled, and the CSS class that colors them.
+KINDS = [
+    ("GUIDED PRACTICA", "Guided Practica", "practica"),
+    ("PRACTICA", "Practica", "practica"),
+    ("MILONGA", "Milonga", "milonga"),
+    ("SEMINAR", "Seminar", "seminar"),
+    ("BEGINNER TRACK", "Beginner Track", "beginner"),
+    ("MASTERCLASS", "Masterclass", "masterclass"),
+    ("WORKSHOP", "Workshop", "workshop"),
+    ("CONCERT", "Concert", "concert"),
+    ("CONVERSATION", "Conversation", "talk"),
+    ("BOOK PRESENTATION", "Book Presentation", "talk"),
+]
 
-def passes_for(text, day):
-    """Which passes include this activity (from the 2027 Passes sheet)."""
-    head = text.upper()[:90]
-    if "SEMINAR - CREATING CONNECTION" in head:
-        return "FULL, CC-SEM (whole seminar only)"
-    if "SEMINAR - A JOURNEY" in head:
-        return "FULL, JS-SEM (whole seminar only)"
-    if "BEGINNER TRACK" in head:
-        return f"FULL, EBS, {day}, BEG, TRACK"
-    if "MASTERCLASS" in head:
-        return f"FULL, EBS, HALF, {day}, CLM"
-    if "PRACTICA" in head:
-        return f"FULL, EBS, HALF, {day}, BEG, M&P"
-    if "MILONGA" in head and "WORKSHOP" not in head:
-        extra = " (single tickets limited)" if day == "SAT" else ""
-        return f"FULL, EBS, HALF, {day}, BEG, M&P{extra}"
-    if any(k in head for k in ("CONCERT", "CONVERSATION", "BOOK PRESENTATION", "LECTURE")):
-        return f"FULL, EBS, HALF, {day}, BEG, CLM"
-    if "WORKSHOP" in head:
-        return f"FULL, EBS, HALF, {day}"
-    return ""
+SMALL = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with", "y", "de", "del"}
 
 
-def cell_html(text, day):
-    if not text:
-        return ""
-    if text.startswith("Caf"):  # cafe hours
-        return html.escape(text).replace("\n", "<br>")
-    esc = html.escape(text)
-    # Bold the time and kind of activity: "8-9 pm: CONCERT"
-    m = re.match(r"^(.*?(?:am|pm)[^:]*:\s*[^.\-]*?)(\s-\s|\.\s|$)", esc)
+def title_case(s):
+    """Turn ALL-CAPS spreadsheet titles into Title Case; leave mixed case alone."""
+    if not re.search(r"[A-Z]{3,}", s) or re.search(r"[a-z]{3,}", re.sub(r"“[^”]*”|José|Colángelo|Pepe", "", s)):
+        return s
+    words = s.split(" ")
+    out = []
+    for i, w in enumerate(words):
+        lw = w.lower()
+        if i and lw in SMALL:
+            out.append(lw)
+        elif w.isupper() and len(w) > 1:
+            out.append(w.capitalize())
+        else:
+            out.append(w)
+    return " ".join(out)
+
+
+def tidy(s):
+    s = re.sub(r"\s+", " ", s).strip()
+    return s.strip(" -/")
+
+
+def parse(text):
+    """Split one spreadsheet cell into its parts."""
+    text = tidy(text.replace("\n", " "))
+    m = re.match(r"^(\d[\d:]*\s*(?:am|pm)?\s*-\s*\d[\d:]*\s*(?:am|pm))\s*:\s*(.*)$", text, re.I)
+    if not m:
+        return None
+    time, rest = m.group(1), m.group(2)
+    time = re.sub(r"\s*-\s*", "–", time)
+
+    kind, label, css = None, "Event", "talk"
+    for key, lab, c in KINDS:
+        if rest.upper().startswith(key):
+            kind, label, css = key, lab, c
+            rest = rest[len(key):]
+            break
+    rest = rest.lstrip(" -:.")
+
+    # Teachers and level at the end: "- Cecilia & Serkan (Int. & Up)"
+    who, level = "", ""
+    m = re.search(r"\s-\s+([^-()]+?)\s*\(([^)]+)\)\s*$", rest)
     if m:
-        esc = f"<strong>{m.group(1)}</strong>" + esc[len(m.group(1)):]
-    esc = esc.replace("\n", "<br>")
-    p = passes_for(text, day)
-    if p:
-        esc += f'<br><span class="schedule-passes"><strong>Passes:</strong> {html.escape(p)}</span>'
-    return esc
+        who, level = m.group(1).strip(), m.group(2).strip()
+        rest = rest[:m.start()]
+    else:
+        m = re.search(r"\s-\s+([A-Z][^.()-]+?)\s*$", rest)
+        if m and kind in ("MASTERCLASS", "GUIDED PRACTICA") and len(m.group(1)) < 40:
+            who = m.group(1).strip()
+            rest = rest[:m.start()]
+
+    title, desc = "", ""
+    if kind in ("SEMINAR", "BEGINNER TRACK"):
+        # "CREATING CONNECTION - Class #1 of 3: Grounding... - Building connection..."
+        parts = [p.strip() for p in re.split(r"\s+-\s+", rest)]
+        if kind == "SEMINAR":
+            name = title_case(parts[0])
+            cls = parts[1] if len(parts) > 1 else ""
+            cm = re.match(r"Class #?(\d+) of (\d+):\s*(.*)", cls)
+            if cm:
+                title = f"{name}: {title_case(cm.group(3))}"
+                label = f"Seminar · Class {cm.group(1)} of {cm.group(2)}"
+            else:
+                title = name
+            desc = " - ".join(parts[2:])
+        else:
+            cm = re.match(r"Class #?(\d+) of (\d+):\s*(.*)", rest)
+            body = cm.group(3) if cm else rest
+            if cm:
+                label = f"Beginner Track · Class {cm.group(1)} of {cm.group(2)}"
+            tm = re.match(r"(.+?[^.]{3})\.\s+(.*)", body)
+            title, desc = (tm.group(1), tm.group(2)) if tm else (body, "")
+    elif kind in ("WORKSHOP",):
+        # "Turns - Technique & Fundamentals. Work on..." -> "Turns: Technique & Fundamentals"
+        tm = re.match(r"(.+?)(?:\.\s+|$)(.*)", rest)
+        title, desc = tm.group(1).strip(), tm.group(2).strip()
+        title = title_case(re.sub(r"\s+-\s+", ": ", title))
+    elif kind == "MASTERCLASS":
+        rest = rest.lstrip("- ")
+        tm = re.match(r"(.+?)(?:\.\s+|\s+-\s+)(.*)", rest)
+        if tm:
+            title, desc = title_case(tm.group(1).strip()), tm.group(2).strip()
+        else:
+            title = title_case(rest)
+        if title.lower().startswith("by "):
+            who = title[3:]
+            title = "Masterclass for Tango Musicians"
+    elif kind == "CONCERT":
+        parts = [p.strip() for p in re.split(r"\s+-\s+", rest, maxsplit=1)]
+        am = re.match(r"Pianist (.+?) & Vocalist (.+?), presenting their album \"?([^\"]+)\"?", rest)
+        if am:
+            title = f"Album Presentation: “{am.group(3)}”"
+            who = f"{am.group(1)} (piano) & {am.group(2)} (vocals)"
+        elif len(parts) == 2:
+            title, who = title_case(parts[0]), parts[1]
+        else:
+            title = title_case(rest)
+    elif kind == "CONVERSATION":
+        title = "Conversation & Demonstration"
+        desc = re.sub(r"^&\s*DEMONSTRATION\s*", "", rest, flags=re.I)
+        desc = re.sub(r"^by tango legend,\s*Pianist\s*", "With tango legend, pianist ", desc, flags=re.I)
+        desc = desc.rstrip(".") + "."
+    elif kind == "BOOK PRESENTATION":
+        title, _, by = rest.partition(", by ")
+        who = by
+    elif kind == "MILONGA":
+        mm = re.match(r"with DJ (.+?) and LIVE MUSIC by (?:the )?(.+?)\.\s*(.*)$", rest, re.I)
+        if mm:
+            title = f"Live music: {mm.group(2)}"
+            who = f"DJ {mm.group(1)}"
+            desc = mm.group(3)
+        else:
+            desc = rest
+    else:
+        # Practicas: the whole text is the description
+        desc = rest
+        if desc and not desc.endswith("."):
+            desc += "."
+        desc = desc[0].upper() + desc[1:] if desc else ""
+    desc = tidy(desc)
+    level = {"Beg": "Beginners", "Adv": "Advanced"}.get(level, level)
+    if desc and desc[0].islower():
+        desc = desc[0].upper() + desc[1:]
+    return {
+        "time": time, "start": time.split("–")[0], "label": label, "css": css,
+        "title": tidy(title).rstrip("."), "who": who, "level": level, "desc": desc,
+    }
+
+
+def card(ev, room, show_time):
+    e = html.escape
+    meta = [f'<span class="sched-badge">{e(ev["label"])}</span>']
+    if show_time:
+        meta.append(f'<span class="sched-card-time">{e(ev["time"])}</span>')
+    meta.append(f'<span class="sched-room">{e(room)}</span>')
+    if ev["level"]:
+        meta.append(f'<span class="sched-level">{e(ev["level"])}</span>')
+    out = [f'<article class="sched-event sched-{ev["css"]}">',
+           f'  <div class="sched-meta">{"".join(meta)}</div>']
+    if ev["title"]:
+        out.append(f'  <h3 class="sched-title">{e(ev["title"])}</h3>')
+    if ev["who"]:
+        out.append(f'  <p class="sched-who">{e(ev["who"])}</p>')
+    if ev["desc"]:
+        out.append(f'  <p class="sched-desc">{e(ev["desc"])}</p>')
+    out.append("</article>")
+    return "\n".join(out)
 
 
 def main():
     ws = openpyxl.load_workbook(XLSX, data_only=True)["Schedule"]
-    rows, csv_rows, day = [], [], None
+    days, csv_rows = [], []
     for r in ws.iter_rows(min_row=4, values_only=True):
         cells = [("" if c is None else str(c)).strip().replace("\r\n", "\n") for c in r[:3]]
         for i, c in enumerate(cells):
@@ -81,27 +218,66 @@ def main():
         if not any(cells) or cells[0] == "Ballroom":
             continue
         first = cells[0].split(",")[0]
-        if first in DAYS:
-            day = DAYS[first]
-            rows.append(f'                      <tr class="schedule-day">\n'
-                        f'                        <td colspan="3" style="text-align: center;"><strong>{html.escape(cells[0])}</strong></td>\n'
-                        f'                      </tr>')
+        if first in ("FRIDAY", "SATURDAY", "SUNDAY", "MONDAY"):
+            name = cells[0].title().replace(", ", ", ")
+            days.append({"name": name, "id": first.lower(), "cafe": "", "events": []})
             csv_rows.append([cells[0], "", ""])
             continue
         csv_rows.append(cells)
-        tds = "\n".join(f"                        <td>{cell_html(c, day)}</td>" for c in cells)
-        rows.append(f"                      <tr>\n{tds}\n                      </tr>")
+        for room, c in zip(ROOMS, cells):
+            if not c:
+                continue
+            if c.startswith("Caf"):
+                days[-1]["cafe"] = tidy(c.split(":", 1)[1].replace("\n", " ")).replace("-", "–")
+                continue
+            ev = parse(c)
+            if ev is None:
+                raise SystemExit(f"Could not read this cell: {c!r}")
+            days[-1]["events"].append((room, ev))
 
     with CSV_OUT.open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(["Ballroom", "Middle Hall", "Café"])
+        w.writerow(ROOMS)
         w.writerows(csv_rows)
 
+    # Day navigation
+    nav = "\n".join(f'    <a href="#{d["id"]}">{html.escape(d["name"].split(",")[0])}</a>' for d in days)
+    parts = [f'<nav class="sched-nav" aria-label="Festival days">\n{nav}\n</nav>']
+
+    for d in days:
+        # Group events that start at the same time into one slot
+        slots = []
+        for room, ev in d["events"]:
+            if slots and slots[-1]["start"] == ev["start"]:
+                slots[-1]["items"].append((room, ev))
+            else:
+                slots.append({"start": ev["start"], "items": [(room, ev)]})
+        cafe = f'<p class="sched-cafe">Café open {html.escape(d["cafe"])}</p>' if d["cafe"] else ""
+        body = []
+        for s in slots:
+            times = {ev["time"] for _, ev in s["items"]}
+            same = len(times) == 1
+            label = next(iter(times)) if same else s["start"] + (" pm" if "pm" in next(iter(times)) and "m" not in s["start"] else "")
+            evening = all(ev["css"] in ("milonga", "concert") for _, ev in s["items"]) and len(s["items"]) == 1
+            cards = "\n".join(card(ev, room, not same) for room, ev in s["items"])
+            body.append(
+                f'<div class="sched-slot{" sched-slot-evening" if evening else ""}">\n'
+                f'<div class="sched-time">{html.escape(label)}</div>\n'
+                f'<div class="sched-events sched-events-{len(s["items"])}">\n{cards}\n</div>\n</div>')
+        parts.append(
+            f'<section class="sched-day" id="{d["id"]}">\n'
+            f'<div class="sched-day-head"><h2 class="sched-day-title">{html.escape(d["name"])}</h2>{cafe}</div>\n'
+            + "\n".join(body) + "\n</section>")
+
+    block = "\n".join(parts)
     page = PAGE.read_text(encoding="utf-8")
-    page = re.sub(r"(<tbody>\n).*?(\n\s*</tbody>)", lambda m: m.group(1) + "\n".join(rows) + m.group(2),
-                  page, count=1, flags=re.S)
+    page, n = re.subn(r"<!-- SCHEDULE START -->.*?<!-- SCHEDULE END -->",
+                      lambda m: "<!-- SCHEDULE START -->\n" + block + "\n<!-- SCHEDULE END -->",
+                      page, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit("SCHEDULE START/END markers not found in the page")
     PAGE.write_text(page, encoding="utf-8", newline="\n")
-    print(f"Wrote {len(rows)} rows to {PAGE} and {CSV_OUT}")
+    print(f"Wrote {sum(len(d['events']) for d in days)} events over {len(days)} days to {PAGE} and {CSV_OUT}")
 
 
 if __name__ == "__main__":

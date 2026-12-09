@@ -989,3 +989,225 @@ img {
   height: auto;
   display: block;
 }
+
+/* ============================================
+   COMPLETE SCHEDULE PAGE (built by scripts/build_schedule_2027.py)
+   Each day is a list of time slots; classes at the same time sit side by
+   side. The colored stripe and label on each card show the kind of activity.
+   ============================================ */
+
+.schedule-page .headline,
+.schedule-page .subhead,
+.schedule-page .schedule-intro {
+  text-align: center;
+}
+
+.schedule-page .schedule-intro {
+  max-width: 720px;
+  margin: 0 auto 10px;
+  color: #555;
+}
+
+.schedule-page .body-content.schedule-body {
+  max-width: 1100px;
+}
+
+/* Day links, sticky under the header */
+.sched-nav {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 0;
+  margin: 10px 0 0;
+  background: white;
+  border-bottom: 1px solid #c4c4c4;
+}
+
+.sched-nav a {
+  padding: 6px 18px;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sched-nav a:hover {
+  background: var(--color-primary);
+  color: white;
+  text-decoration: none;
+}
+
+.sched-day {
+  scroll-margin-top: calc(var(--header-height) + 70px);
+  padding: 40px 0 10px;
+}
+
+.sched-day + .sched-day {
+  border-top: 1px solid #c4c4c4;
+}
+
+.sched-day-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-bottom: 18px;
+}
+
+#content .body-content .sched-day-title {
+  margin: 0;
+  font-size: 1.9rem;
+  color: var(--color-primary);
+}
+
+.sched-cafe {
+  margin: 0 !important;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.sched-slot {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid #ececec;
+}
+
+.sched-time {
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  padding-top: 12px;
+  color: #231f20;
+}
+
+.sched-events {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.sched-events-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.sched-events-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.sched-event {
+  --accent: #8a8a8a;
+  --tint: #f6f6f6;
+  background: var(--tint);
+  border-left: 5px solid var(--accent);
+  border-radius: 4px;
+  padding: 12px 16px 14px;
+  line-height: 1.5;
+}
+
+.sched-workshop    { --accent: #b01116; --tint: #fbf1f1; }
+.sched-seminar     { --accent: #6b3fa0; --tint: #f5f0fa; }
+.sched-beginner    { --accent: #2e8b57; --tint: #eff8f2; }
+.sched-practica    { --accent: #1f7f8c; --tint: #eef7f8; }
+.sched-masterclass { --accent: #2b5fa8; --tint: #eff3fa; }
+.sched-concert     { --accent: #c48a00; --tint: #fdf7e8; }
+.sched-talk        { --accent: #7a5a3a; --tint: #f7f2ed; }
+.sched-milonga     { --accent: #191717; --tint: #f1f0f0; }
+
+.sched-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.sched-badge {
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sched-card-time {
+  font-weight: 700;
+  color: #231f20;
+}
+
+.sched-room::before,
+.sched-level::before,
+.sched-card-time::before {
+  content: "·";
+  margin-right: 12px;
+  color: #aaa;
+}
+
+#content .body-content .sched-title {
+  margin: 2px 0 2px;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  color: #231f20;
+}
+
+#content .body-content .sched-who {
+  margin: 0;
+  font-weight: 500;
+  color: #231f20;
+}
+
+#content .body-content .sched-desc {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #555;
+}
+
+/* Evening concerts and milongas: a touch more presence */
+.sched-slot-evening .sched-event {
+  padding: 16px 20px 18px;
+}
+
+.schedule-download {
+  text-align: center;
+  margin: 30px 0 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .sched-slot {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .sched-time {
+    padding-top: 0;
+  }
+
+  .sched-events-2,
+  .sched-events-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .sched-nav {
+    gap: 6px;
+    padding: 10px 0;
+  }
+
+  .sched-nav a {
+    padding: 4px 12px;
+    font-size: 0.9rem;
+  }
+
+  #content .body-content .sched-day-title {
+    font-size: 1.5rem;
+  }
+}
