@@ -515,7 +515,7 @@ main {
   line-height: 1.2;
 }
 
-/* Site-wide subheader: bold, a step below the page headline.
+/* Site-wide subheader: regular weight, a step below the page headline.
    Used under headlines on content pages and on the homepage intro. */
 .subhead,
 #content .subhead {
@@ -523,7 +523,8 @@ main {
   margin: 0 auto 0.4rem;
   max-width: 900px;
   font-size: 1.3rem;
-  font-weight: 700;
+  /* !important beats the site-wide bold rule for h2/h3 */
+  font-weight: 400 !important;
   line-height: 1.35;
 }
 
