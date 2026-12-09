@@ -7,7 +7,7 @@ body {
   font-size: 100%;
   font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
   vertical-align: baseline;
-  color: #3C3C3C;
+  color: #231f20;
   line-height: 1.6;
   background-color: white;
 }
@@ -35,81 +35,317 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Header Styles - Material-UI Paper elevation 1 */
+/* ============================================
+   HEADER AND MENU
+   Copied from the Philadelphia Argentine Tango School site
+   (pats/website/css/main.css) so both sites look and work the same.
+   ============================================ */
+
+:root {
+  --color-primary: #b01116;
+  --header-height: 85px;
+  --container-max-width: 1200px;
+}
+
 #header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 85px;
-  background-color: #ffffff;
-  box-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2), 0px 1px 1px 0px rgba(0,0,0,0.14), 0px 1px 3px 0px rgba(0,0,0,0.12);
+  height: var(--header-height);
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   z-index: 999;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  width: 100%;
 }
 
-#header .header-container {
+.header-container {
   display: flex;
   flex-wrap: nowrap;
   justify-content: flex-start;
   align-items: center;
-  height: 85px;
+  height: var(--header-height);
   width: 100%;
 }
 
-#header .logo-container {
-  padding: 0 32px;
+.menu-toggle-wrapper {
+  padding: 0 0 0 10px;
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon-button {
+  background: transparent;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+  height: 48px;
+}
+
+.menu-label {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgba(0, 0, 0, 0.54);
+  font-family: 'Roboto', sans-serif;
+}
+
+.menu-icon-button:hover {
+  background-color: rgba(176, 17, 22, 0.08);
+}
+
+.menu-icon-button:hover .menu-icon {
+  fill: var(--color-primary);
+}
+
+.menu-icon-button:hover .menu-label {
+  color: var(--color-primary);
+}
+
+.menu-icon {
+  width: 24px;
+  height: 24px;
+  fill: rgba(0, 0, 0, 0.54);
+  display: block;
+}
+
+.logo-container {
+  padding: 0 0 0 10px;
   flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+#logo-link {
+  display: inline-block;
+  line-height: 0;
 }
 
 #header .logo {
   height: 60px;
-  cursor: pointer;
+  width: auto;
   display: block;
 }
 
-#header .menu-button {
-  padding: 32px;
+.header-button {
+  display: none;
+  margin: 0 15px 0 0;
+  flex-shrink: 0;
+}
+
+.btn-register {
+  text-decoration: none;
+}
+
+.btn-register:hover {
+  text-decoration: none;
+}
+
+.header-button .btn-register {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 10px 44px;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  transition: background-color 0.3s ease;
+}
+
+.header-button .btn-register:hover {
+  background-color: #c9383d;
+}
+
+@media (min-width: 600px) {
+  .header-button {
+    display: block;
+  }
+}
+
+@media (max-width: 420px) {
+  #header .logo {
+    height: 48px;
+  }
+}
+
+/* Drawer: slides in from the left, below the header */
+.menu-drawer {
+  position: fixed;
+  top: var(--header-height);
+  left: -100%;
+  width: 280px;
+  height: calc(100vh - var(--header-height));
+  height: calc(100dvh - var(--header-height));
+  background-color: white;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+  transition: left 0.3s ease;
+  z-index: 1001;
+  overflow-y: auto;
+  opacity: 0;
+}
+
+.menu-drawer.open {
+  left: 0;
+  opacity: 1;
+}
+
+.menu-drawer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-drawer li {
+  margin: 0;
+}
+
+.drawer-menu-item {
+  display: block;
+  padding: 6px 16px;
+  color: rgba(0, 0, 0, 0.87);
+  line-height: 36px;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   cursor: pointer;
+  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  text-decoration: none;
+  user-select: none;
+}
+
+.drawer-menu-item:hover {
+  background-color: rgba(176, 17, 22, 0.08);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.drawer-menu-parent {
   display: flex;
   align-items: center;
-  gap: 4px;
-  background: none;
-  border: none;
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.02857em;
-  text-transform: uppercase;
-  color: rgba(0, 0, 0, 0.87);
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-  border-radius: 4px;
+  justify-content: space-between;
+  padding-right: 8px;
 }
 
-#header .menu-button:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+.drawer-menu-label {
+  flex: 1;
 }
 
-#header .menu-icon {
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
-}
-
-#header .menu-icon-button {
-  background-color: transparent;
-  border: none;
-  padding: 12px;
-  border-radius: 50%;
-  display: inline-flex;
+.drawer-menu-toggle {
+  display: flex;
   align-items: center;
   justify-content: center;
+  background: none;
+  border: none;
+  padding: 6px;
+  margin: 0;
   cursor: pointer;
+  color: rgba(0, 0, 0, 0.54);
 }
 
-/* Registration Button */
+.drawer-menu-chevron {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  transition: transform 200ms ease;
+}
+
+.drawer-menu-group.open .drawer-menu-toggle .drawer-menu-chevron {
+  transform: rotate(180deg);
+}
+
+.drawer-submenu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 250ms ease;
+}
+
+.drawer-menu-group.open .drawer-submenu {
+  max-height: 500px;
+}
+
+.drawer-submenu-item {
+  padding-left: 32px;
+  font-size: 0.9rem;
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.drawer-menu-group {
+  position: relative;
+}
+
+/* With a mouse, submenus open on hover as a flyout panel next to the drawer.
+   Touch devices tap a group to expand it instead. */
+@media (hover: hover) and (pointer: fine) {
+  .menu-drawer {
+    overflow: visible;
+  }
+
+  .drawer-submenu {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    max-height: none;
+    overflow: visible;
+    min-width: 220px;
+    background-color: white;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.15);
+    border-radius: 0 4px 4px 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+  }
+
+  .drawer-menu-group.flyout-open .drawer-submenu {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .drawer-submenu-item {
+    padding-left: 16px;
+    background-color: transparent;
+  }
+
+  .drawer-menu-group.flyout-open .drawer-menu-toggle .drawer-menu-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.menu-drawer-divider {
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.12);
+  margin: 0;
+}
+
+.menu-drawer-button {
+  padding: 12px 16px;
+  margin: 10px 0 0 0;
+}
+
+.menu-drawer-button .btn-register {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  line-height: 26px;
+  transition: background-color 0.3s ease;
+}
+
+.menu-drawer-button .btn-register:hover {
+  background-color: #8d0e12;
+}
+
+/* Old-style red buttons still used inside some pages */
 .registration-button {
   background-color: #b01116;
   color: white;
@@ -122,108 +358,10 @@ a:hover {
   text-transform: uppercase;
   font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
   cursor: pointer;
-  box-shadow: 0px 3px 1px -2px rgba(0,0,0,0.2), 0px 2px 2px 0px rgba(0,0,0,0.14), 0px 1px 5px 0px rgba(0,0,0,0.12);
-  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
 }
 
 .registration-button:hover {
-  background-color: #f44336;
-  box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2), 0px 4px 5px 0px rgba(0,0,0,0.14), 0px 1px 10px 0px rgba(0,0,0,0.12);
-}
-
-.header-button-container {
-  margin: 0 15px 0 0;
-  display: flex;
-  align-items: center;
-}
-
-@media (max-width: 600px) {
-  .header-button-container {
-    display: none;
-  }
-}
-
-/* Mobile Menu Drawer - Material-UI Drawer style */
-.mobile-menu-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 1200;
-  display: none;
-  opacity: 0;
-  transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-}
-
-.mobile-menu-overlay.open {
-  display: block;
-  opacity: 1;
-}
-
-.mobile-menu {
-  position: fixed;
-  top: 0;
-  right: -100%;
-  width: 250px;
-  height: 100vh;
-  background-color: #ffffff;
-  box-shadow: 0px 8px 10px -5px rgba(0,0,0,0.2), 0px 16px 24px 2px rgba(0,0,0,0.14), 0px 6px 30px 5px rgba(0,0,0,0.12);
-  z-index: 1300;
-  transition: right 225ms cubic-bezier(0, 0, 0.2, 1) 0ms;
-  overflow-y: auto;
-}
-
-.mobile-menu.open {
-  right: 0;
-}
-
-.mobile-menu .menu-header {
-  padding: 10px;
-  cursor: pointer;
-}
-
-.mobile-menu .menu-header img {
-  height: 50px;
-  display: block;
-}
-
-.mobile-menu .menu-divider {
-  height: 1px;
-  margin: 0;
-  border: none;
-  background-color: rgba(0, 0, 0, 0.12);
-}
-
-.mobile-menu .menu-item {
-  padding: 8px 16px;
-  line-height: 36px;
-  cursor: pointer;
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: 0.00938em;
-  color: rgba(0, 0, 0, 0.87);
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-}
-
-.mobile-menu .menu-item:hover {
-  background-color: rgba(0, 0, 0, 0.04);
-}
-
-.mobile-menu .menu-item a {
-  color: inherit;
-  text-decoration: none;
-  display: block;
-}
-
-.mobile-menu .menu-footer-button {
-  padding: 10px 16px;
-}
-
-.mobile-menu .menu-footer-button .registration-button {
-  width: 100%;
+  background-color: #8d0e12;
 }
 
 /* Main Content */
@@ -323,192 +461,225 @@ main {
   object-fit: cover;
 }
 
-/* Content Section - Centered Grid Layout */
-.content-wrapper {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
+/* ============================================
+   CONTENT LAYOUT, TEASERS AND DIVIDERS
+   Matches the Philadelphia Argentine Tango School site: a 1200px content
+   column, text blocks up to 900px wide and centered, teasers with the image
+   column up to 500px, and light gray divider lines between sections.
+   ============================================ */
 
+.content-wrapper,
 .content-container {
   width: 100%;
-  max-width: 1400px;
-  display: flex;
-  justify-content: center;
 }
 
 .content-inner {
-  width: 72%; /* increased from 66.67% for wider desktop */
-  overflow: visible;
-  margin: 0 0 50px 0;
-}
-
-@media (max-width: 1280px) {
-  .content-inner {
-    width: 100%;
-    padding: 0 16px;
-  }
-}
-
-#content {
-  margin: 0 0 -36px 0;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 30px 16px 50px;
 }
 
 #content .content-section {
-  margin: 20px 0;
-  padding: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+#content .content-section + .content-section {
+  border-top: 1px solid #c4c4c4;
+  margin-top: 40px;
+  padding-top: 40px;
 }
 
 #content .caption {
   margin: 0 0 0 10px;
   color: #646464;
   font-size: 13px;
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
 }
 
 #content .category {
-  margin: 0 0 5px 0;
+  margin: 0 auto 5px;
+  max-width: 900px;
   letter-spacing: 2px;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.75;
   text-transform: uppercase;
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
 }
 
 #content .headline {
-  color: #b01116;
-  margin: 0 0 20px 0;
-  max-width: 650px;
-  font-size: 2.125rem;
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  color: var(--color-primary);
+  margin: 0 auto 0.7rem;
+  max-width: 900px;
+  font-size: 2.5rem;
   font-weight: 700;
-  line-height: 1.235;
-  letter-spacing: 0.00735em;
+  line-height: 1.2;
 }
 
 #content .subhead {
-  color: #3C3C3C;
-  max-width: 650px;
+  color: #231f20;
+  margin: 0 auto 0.4rem;
+  max-width: 900px;
   font-size: 1.5rem;
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
   font-weight: 700;
   line-height: 1.334;
-  letter-spacing: 0em;
 }
 
-#content .body-content,
-#teasers .teaser-body {
-  margin: 30px 0 0 0;
-  font-size: 16px;
-  line-height: 26px;
-  font-weight: 400;
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+#content .body-content {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* Pages built around a wide table (schedule, pricing) use the full width */
+#content .body-content:has(table),
+#content .body-content:has(.schedule-table),
+#content .body-content:has(.pricing-table) {
+  max-width: none;
 }
 
 #content .body-content h1,
 #content .body-content h2,
 #content .body-content h3 {
-  color: #191717;
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  color: var(--color-primary);
+  margin: 30px 0 0.4rem;
 }
 
 #content .body-content h1 {
-  font-size: 2.125rem;
-  font-weight: 400;
+  font-size: 2rem;
   line-height: 1.235;
 }
 
 #content .body-content h2 {
   font-size: 1.5rem;
-  font-weight: 700;
   line-height: 1.334;
 }
 
 #content .body-content h3 {
   font-size: 1.25rem;
-  font-weight: 700;
   line-height: 1.6;
 }
 
 #content .body-content p {
-  margin: 16px 0;
+  margin: 0 0 1rem;
 }
 
 #content .body-content ul,
 #content .body-content ol {
-  margin: 16px 0;
-  padding-left: 32px;
+  margin: 0 0 1rem 20px;
+  padding-left: 12px;
 }
 
 #content .body-content strong {
   font-weight: 700;
 }
 
-/* Teasers Section */
+/* Homepage: full-width festival description above the teasers */
+.home-intro {
+  text-align: center;
+  padding: 10px 0 0;
+}
+
+.home-intro h1 {
+  color: var(--color-primary);
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 0.7rem;
+}
+
+.home-intro p {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Teasers */
 #teasers .teaser {
-  margin: 50px 0;
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 30px;
+  margin: 30px 15px;
+  padding: 0;
+  scroll-margin-top: calc(var(--header-height) + 15px);
+}
+
+/* Light divider line between teasers, and above the first teaser when there
+   is text before the list */
+#teasers .teaser + .teaser,
+#content ~ #teasers > .teaser:first-child,
+.home-intro ~ #teasers > .teaser:first-child {
+  border-top: 1px solid #c4c4c4;
+  margin-top: 40px;
+  padding-top: 40px;
 }
 
 #teasers .teaser-image {
-  font-size: 18px;
-  flex: 0 0 auto;
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
 }
 
 #teasers .teaser-image:empty {
   display: none;
 }
 
-#teasers .teaser-image img {
-  height: 350px;
-  padding: 10px;
-  width: auto;
-  max-width: 100%;
-  object-fit: cover;
+#teasers .teaser-image img,
+#teasers .teaser-image video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
 }
 
 #teasers .teaser-image iframe {
-  padding: 0 0 10px 10px;
   width: 100%;
-  height: 100%;
-  min-height: 300px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  display: block;
+  border: 0;
+  border-radius: 4px;
 }
 
 #teasers .teaser-content {
-  padding: 0 10px 0 10px;
   flex: 1;
   min-width: 300px;
 }
 
 #teasers .teaser-headline {
-  color: #b01116;
-  font-weight: 900;
-  font-size: 2.125rem;
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
-  line-height: 1.235;
-  letter-spacing: 0.00735em;
-  margin: 0 0 16px 0;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin: 0 0 15px 0;
 }
 
 #teasers .teaser-body {
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
-  font-size: 16px;
-  line-height: 26px;
-  font-weight: 400;
+  margin: 0 0 20px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+#teasers .teaser-body p {
+  margin: 0 0 1rem;
 }
 
 #teasers .teaser-body h2 {
-  font-weight: 900 !important;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 15px 0 0;
+  padding-bottom: 1rem;
+}
+
+#teasers .teaser-body h3 {
+  font-size: 1.2rem;
+  margin: 15px 0 0;
+  padding-bottom: 1rem;
 }
 
 #teasers .teaser-link {
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
-  font-size: 16px;
-  line-height: 26px;
   cursor: pointer;
-  color: #b01116;
+  color: var(--color-primary);
   text-decoration: underline;
 }
 
@@ -521,30 +692,40 @@ main {
 }
 
 @media (max-width: 900px) {
-  .teasers__image-right {
-    order: 0;
-  }
-
-  #teasers .teaser-image img {
-    max-width: 90%;
-    width: 100%;
-    height: auto;
-  }
-
   #teasers .teaser {
     flex-direction: column;
+    margin: 30px 0 20px;
   }
 
-  #content .headline {
-    font-size: 1.75rem;
+  #teasers .teaser + .teaser,
+  #content ~ #teasers > .teaser:first-child,
+  .home-intro ~ #teasers > .teaser:first-child {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+
+  #teasers .teaser-image,
+  .teasers__image-right {
+    order: 0;
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  #teasers .teaser-content {
+    min-width: 100%;
+  }
+
+  #content .headline,
+  #teasers .teaser-headline {
+    font-size: 2rem;
   }
 
   #content .subhead {
     font-size: 1.25rem;
   }
 
-  #teasers .teaser-headline {
-    font-size: 1.75rem;
+  .home-intro h1 {
+    font-size: 1.6rem;
   }
 
   #hero-image {

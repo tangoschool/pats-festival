@@ -7,67 +7,101 @@
   <meta name="description" content="Concerts at the Philadelphia Tango Festival">
   <link rel="icon" href="/assets/favicon.ico">
   <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700" rel="stylesheet">
-  <link rel="stylesheet" href="/styles/main.css?v=2027">
+  <link rel="stylesheet" href="/styles/main.css?v=2027f">
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
   <header id="header">
     <div class="header-container">
+      <div class="menu-toggle-wrapper" id="menu-toggle">
+        <button class="menu-icon-button" aria-label="Menu" aria-expanded="false" aria-controls="menu-drawer">
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+          </svg>
+          <span class="menu-label">MENU</span>
+        </button>
+      </div>
       <div class="logo-container">
-        <a href="/"><img src="/assets/logo-header.png" alt="Philadelphia Tango Festival" class="logo"></a>
+        <a href="/" id="logo-link"><img src="/assets/logo-header.png" alt="Philadelphia Tango Festival" class="logo"></a>
       </div>
-      <div class="header-button-container">
-        <button class="registration-button" onclick="window.location.href='/registration/'">
-          Registration
-        </button>
-      </div>
-      <div>
-        <button class="menu-button" onclick="openMenu()" aria-label="Menu">
-          <span class="menu-icon-button">
-            <svg class="menu-icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"></path>
-            </svg>
-          </span>
-          <div style="padding-right: 12px;">Menu</div>
-        </button>
+      <div class="header-button">
+        <a href="/registration/" class="btn-register">REGISTER</a>
       </div>
     </div>
   </header>
 
-  <div class="mobile-menu-overlay" onclick="closeMenu()"></div>
-  <div class="mobile-menu">
-    <div class="menu-header" onclick="window.location.href='/'">
-      <img src="/assets/logo-header.png" alt="Philadelphia Tango Festival">
-    </div>
-    <hr class="menu-divider">
-      <div class="menu-item"><a href="/complete-schedule/">Complete Schedule</a></div>
-      <div class="menu-item"><a href="/teachers/">Teachers</a></div>
-      <div class="menu-item"><a href="/musicians/">Musicians</a></div>
-      <div class="menu-item"><a href="/concerts/">Concerts</a></div>
-      <div class="menu-item"><a href="/seminars/">Seminars</a></div>
-      <div class="menu-item"><a href="/absolute-beginner-track/">Beginner Track</a></div>
-      <div class="menu-item"><a href="/djs/">DJs</a></div>
-      <div class="menu-item"><a href="/pricing/">Pricing &amp; Passes</a></div>
-      <div class="menu-item"><a href="/cafe/">Cafe ZITA</a></div>
-      <div class="menu-item"><a href="/volunteers/">Volunteers</a></div>
-      <div class="menu-item"><a href="/venue/">Venue</a></div>
-      <div class="menu-item"><a href="/for-non-dancers/">For Non-Dancers</a></div>
-      <div class="menu-item"><a href="/parking/">Parking</a></div>
-      <div class="menu-item"><a href="/bochinche-records/">Bochinche Records</a></div>
-      <div class="menu-item"><a href="/safer-spaces/">Safer Spaces</a></div>
-      <div class="menu-item"><a href="/vendors/">Vendors</a></div>
-      <div class="menu-item"><a href="/restaurants/">Restaurants</a></div>
-      <div class="menu-item"><a href="/housing/">Hotels &amp; Housing</a></div>
-      <div class="menu-item"><a href="/transportation/">Transportation</a></div>
-      <div class="menu-item"><a href="/refund-policy/">Refund Policy</a></div>
-      <div class="menu-item"><a href="/what-to-see-and-do-in-philly/">What To See &amp; Do</a></div>
-      <div class="menu-item"><a href="/history-of-the-philly-tango-fest/">Festival History</a></div>
-      <div class="menu-item"><a href="/contact-us/">Contact</a></div>
-    <hr class="menu-divider">
-    <div class="menu-footer-button">
-      <button class="registration-button" onclick="window.location.href='/registration/'">
-        Registration
-      </button>
+  <div id="menu-drawer" class="menu-drawer">
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a class="drawer-menu-item" href="/complete-schedule/">Complete Schedule</a></li>
+        <li class="drawer-menu-group">
+          <div class="drawer-menu-item drawer-menu-parent">
+            <span class="drawer-menu-label">Artists</span>
+            <button type="button" class="drawer-menu-toggle" aria-label="Show Artists submenu" aria-expanded="false">
+              <svg class="drawer-menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+          </div>
+          <ul class="drawer-submenu">
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/teachers/">Teachers</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/musicians/">Musicians</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/djs/">DJs</a></li>
+          </ul>
+        </li>
+        <li class="drawer-menu-group">
+          <div class="drawer-menu-item drawer-menu-parent">
+            <span class="drawer-menu-label">Program</span>
+            <button type="button" class="drawer-menu-toggle" aria-label="Show Program submenu" aria-expanded="false">
+              <svg class="drawer-menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+          </div>
+          <ul class="drawer-submenu">
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/concerts/">Concerts</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/seminars/">Seminars</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/absolute-beginner-track/">Beginner Track</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/for-non-dancers/">For Non-Dancers</a></li>
+          </ul>
+        </li>
+        <li><a class="drawer-menu-item" href="/pricing/">Pricing &amp; Passes</a></li>
+        <li><a class="drawer-menu-item" href="/registration/">Registration</a></li>
+        <li class="drawer-menu-group">
+          <div class="drawer-menu-item drawer-menu-parent">
+            <span class="drawer-menu-label">Your Visit</span>
+            <button type="button" class="drawer-menu-toggle" aria-label="Show Your Visit submenu" aria-expanded="false">
+              <svg class="drawer-menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+          </div>
+          <ul class="drawer-submenu">
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/venue/">Venue</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/parking/">Parking</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/transportation/">Transportation</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/housing/">Hotels &amp; Housing</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/restaurants/">Restaurants</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/cafe/">Cafe ZITA</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/what-to-see-and-do-in-philly/">What To See &amp; Do</a></li>
+          </ul>
+        </li>
+        <li class="drawer-menu-group">
+          <div class="drawer-menu-item drawer-menu-parent">
+            <span class="drawer-menu-label">About</span>
+            <button type="button" class="drawer-menu-toggle" aria-label="Show About submenu" aria-expanded="false">
+              <svg class="drawer-menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+          </div>
+          <ul class="drawer-submenu">
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/history-of-the-philly-tango-fest/">Festival History</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/bochinche-records/">Bochinche Records</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/vendors/">Vendors</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/volunteers/">Volunteers</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/safer-spaces/">Safer Spaces</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/refund-policy/">Refund Policy</a></li>
+            <li><a class="drawer-menu-item drawer-submenu-item" href="/contact-us/">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="menu-drawer-divider"></div>
+    <div class="menu-drawer-button">
+      <a href="/registration/" class="btn-register">REGISTER</a>
     </div>
   </div>
 
@@ -210,6 +244,7 @@
     </div>
   </footer>
 
+  <script src="/scripts/menu.js"></script>
   <script src="/scripts/main.js"></script>
 </body>
 </html>
