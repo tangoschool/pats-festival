@@ -89,12 +89,19 @@ def parse(text):
     time = re.sub(r"\s*-\s*", "–", time)
 
     kind, label, css = None, "Event", "talk"
+    # "LECTURE - CONVERSATION & DEMONSTRATION ...": label it a lecture, then
+    # read the rest as usual
+    lecture = re.match(r"LECTURE\s*[-:]?\s*", rest, re.I)
+    if lecture:
+        rest = rest[lecture.end():]
     for key, lab, c in KINDS:
         if rest.upper().startswith(key):
             kind, label, css = key, lab, c
             rest = rest[len(key):]
             break
     rest = rest.lstrip(" -:.")
+    if lecture:
+        label = "Lecture"
 
     # Teachers and level at the end: "- Cecilia & Serkan (Int. & Up)"
     who, level = "", ""
