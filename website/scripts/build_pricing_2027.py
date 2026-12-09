@@ -17,7 +17,6 @@ from pathlib import Path
 PAGE = Path(__file__).resolve().parents[1] / "pricing" / "index.html"
 
 PRICE_LABELS = ["Early Bird", "Pre-Registration", "At the Door"]
-PRICE_DATES = ["through March 31", "through May 21", "May 28–31"]
 
 # (group title, intro, [(name, what it includes, color class, (early, pre, door))])
 PASSES = [
@@ -81,9 +80,8 @@ SINGLES = [
 def prices(p):
     cells = "".join(
         f'<div class="pass-price"><span class="pass-price-label">{lab}</span>'
-        f'<span class="pass-price-amount">${amt}</span>'
-        f'<span class="pass-price-date">{date}</span></div>'
-        for lab, amt, date in zip(PRICE_LABELS, p, PRICE_DATES))
+        f'<span class="pass-price-amount">${amt}</span></div>'
+        for lab, amt in zip(PRICE_LABELS, p))
     return f'<div class="pass-prices">{cells}</div>'
 
 
