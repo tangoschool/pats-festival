@@ -1119,6 +1119,7 @@ img {
 .sched-masterclass { --accent: #2b5fa8; --tint: #eff3fa; }
 .sched-concert     { --accent: #c48a00; --tint: #fdf7e8; }
 .sched-talk        { --accent: #7a5a3a; --tint: #f7f2ed; }
+.sched-lecture     { --accent: #c2410c; --tint: #fdf2ec; }
 .sched-milonga     { --accent: #191717; --tint: #f1f0f0; }
 
 .sched-meta {

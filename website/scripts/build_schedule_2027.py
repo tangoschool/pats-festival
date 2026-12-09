@@ -101,7 +101,7 @@ def parse(text):
             break
     rest = rest.lstrip(" -:.")
     if lecture:
-        label = "Lecture"
+        label, css = "Lecture", "lecture"
 
     # Teachers and level at the end: "- Cecilia & Serkan (Int. & Up)"
     who, level = "", ""
