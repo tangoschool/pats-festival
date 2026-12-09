@@ -13,7 +13,7 @@ Meredith's rule: always strive for CSS consistency instead of free experimentati
 
 ## Building pages
 
-- The Complete Schedule page is generated from the schedule spreadsheet: run `python website/scripts/build_schedule_2027.py` from this folder whenever the spreadsheet changes. It rewrites only the part of `website/complete-schedule/index.html` between the `SCHEDULE START` and `SCHEDULE END` comments, and prints the page to `website/complete-schedule/schedule.pdf` (the download) with headless Chrome or Edge.
+- The Complete Schedule page is generated from the schedule spreadsheet: run `python website/scripts/build_schedule_2027.py` from this folder whenever the spreadsheet changes. It rewrites only the part of `website/complete-schedule/index.html` between the `SCHEDULE START` and `SCHEDULE END` comments, and prints the page to `website/complete-schedule/schedule.pdf` (the download) with headless Chrome or Edge. The same run fills the activity cards on the For Non-Dancers page (between `NONDANCERS START` and `NONDANCERS END`) with the lectures, masterclasses, book presentation, concerts and milongas.
 - The menu is plain HTML in every page (`#menu-drawer`), with its behavior in `website/scripts/menu.js`. A menu change has to be made on every page.
 
 ## Publishing
