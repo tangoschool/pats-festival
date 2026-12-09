@@ -29,7 +29,6 @@ ROOMS = ["Ballroom", "Middle Hall", "Café"]
 
 # Text fixes applied to the spreadsheet text before it goes on the site.
 FIXES = [
-    (" & La Luli", ""),  # removed from the site at Meredith's request
     ('Jose "Pepe Colangelo"', 'José “Pepe” Colángelo'),
     ('Jose "Pepe" Colangelo', 'José “Pepe” Colángelo'),
     ("José “Pepe” Colangelo", "José “Pepe” Colángelo"),
