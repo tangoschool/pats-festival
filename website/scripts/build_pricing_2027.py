@@ -28,7 +28,7 @@ PASSES = [
          "All activities except those labeled “Seminar.”",
          "workshop", (500, 550, 600)),
         ("Festival Half Pass",
-         "All milongas, practicas, concerts, lectures and masterclasses, plus a choice of 6 workshops. (Seminar sessions may not be chosen as workshops.)",
+         "All milongas, practicas, concerts, lectures and masterclasses, plus a choice of 6 workshops, which can include beginner classes. (Seminar sessions may not be chosen as workshops.)",
          "workshop", (450, 500, 550)),
     ]),
     ("For Beginners",
