@@ -8,6 +8,7 @@ Meredith's rule: always strive for CSS consistency instead of free experimentati
 - When something needs to stand out, change only what was asked (for example, a color). Keep font sizes, weights, title colors, spacing, shadows and layout the same as comparable elements.
 - If a new style is really needed, make it a shared class that other pages can use, not an inline style or a page-only rule.
 - The look follows the Philadelphia Argentine Tango School site (local code in `../../Philadelphia Tango School Website/pats`). Match it rather than diverging from it.
+- Page layout: inner pages have a clean banner (one height on every inner page; only the homepage differs) with the page title centered in red below it. A light gray divider line goes between teasers, and above the first teaser only when there is text between the title and that teaser; with no text there, no line (the CSS handles this automatically).
 - After any CSS change, bump the `main.css?v=` cache-buster on every page so browsers load the new file.
 
 ## Building pages

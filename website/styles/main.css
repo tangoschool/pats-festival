@@ -640,7 +640,7 @@ main {
 /* Light divider line between teasers, and above the first teaser when there
    is text before the list */
 #teasers .teaser + .teaser,
-#content ~ #teasers > .teaser:first-child,
+#content:has(.body-content) ~ #teasers > .teaser:first-child,
 .home-intro ~ #teasers > .teaser:first-child {
   border-top: 1px solid #c4c4c4;
   margin-top: 40px;
@@ -731,7 +731,7 @@ main {
   }
 
   #teasers .teaser + .teaser,
-  #content ~ #teasers > .teaser:first-child,
+  #content:has(.body-content) ~ #teasers > .teaser:first-child,
   .home-intro ~ #teasers > .teaser:first-child {
     margin-top: 20px;
     padding-top: 20px;
