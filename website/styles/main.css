@@ -591,6 +591,17 @@ main {
   margin: 0 0 0.7rem;
 }
 
+.home-intro .home-intro-dates {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 auto 1.5rem;
+}
+
+.home-intro .home-intro-cta {
+  margin-top: 1rem;
+  font-weight: 500;
+}
+
 .home-intro .subhead {
   max-width: 800px;
   margin-bottom: 1rem;
