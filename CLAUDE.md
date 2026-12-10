@@ -19,3 +19,7 @@ Meredith's rule: always strive for CSS consistency instead of free experimentati
 ## Publishing
 
 - The site deploys from `main` via GitHub Pages. Pushing to `main` makes changes live, so only do it when Meredith says so.
+
+## SEO
+
+- `python website/scripts/build_seo.py` sets every page's title, meta description, canonical link and share-preview tags (between `SEO START` and `SEO END` in the head), adds the festival Event data to the homepage, and rewrites `website/sitemap.xml` and `website/robots.txt`. Page titles and descriptions live in the script's `PAGES` list; hidden pages are in `NOINDEX`. Rerun it whenever a page is added, removed or renamed, and update the Event data each festival year.
