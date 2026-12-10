@@ -147,7 +147,8 @@ a:hover {
   text-decoration: none;
 }
 
-.header-button .btn-register {
+.header-button .btn-register,
+a.btn-primary {
   background-color: var(--color-primary);
   color: white;
   padding: 10px 44px;
@@ -158,7 +159,8 @@ a:hover {
   transition: background-color 0.3s ease;
 }
 
-.header-button .btn-register:hover {
+.header-button .btn-register:hover,
+a.btn-primary:hover {
   background-color: #c9383d;
 }
 
@@ -1307,4 +1309,10 @@ img {
 ul.list-flush {
   padding-left: 1.1em;
   margin-left: 0;
+}
+
+/* Red button inside page content (same look as the header REGISTER button) */
+a.btn-primary {
+  display: inline-block;
+  text-decoration: none;
 }
