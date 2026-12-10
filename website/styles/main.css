@@ -1295,9 +1295,16 @@ img {
     padding: 0;
   }
 
-  .sched-day + .sched-day {
-    break-before: page;
-    border-top: 0;
+  .sched-day {
+    padding-top: 24px;
+  }
+
+  .sched-day-head {
+    break-after: avoid;
+  }
+
+  .print-only {
+    display: block !important;
   }
 
   .sched-slot,
@@ -1322,4 +1329,83 @@ a.btn-primary {
 .button-row {
   text-align: center;
   margin: 40px 0 10px;
+}
+
+/* Shown only when printing (and in the schedule PDF) */
+.print-only {
+  display: none;
+}
+
+/* Compact schedule for the PDF: smaller type, tighter cards, and classes at
+   the same time kept side by side (the narrow page would otherwise stack them) */
+@media print {
+  html, body {
+    font-size: 10px;
+  }
+
+  #content .headline {
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .schedule-page .subhead {
+    margin-bottom: 0.3rem;
+  }
+
+  .schedule-page .schedule-intro {
+    margin-bottom: 0.4rem;
+  }
+
+  .sched-day {
+    padding: 14px 0 0;
+  }
+
+  .sched-day-head {
+    margin-bottom: 4px;
+  }
+
+  #content .body-content .sched-day-title {
+    font-size: 1.6rem;
+  }
+
+  .sched-slot {
+    grid-template-columns: 80px 1fr;
+    gap: 10px;
+    padding: 6px 0;
+  }
+
+  .sched-time {
+    padding-top: 6px;
+  }
+
+  .sched-events {
+    gap: 6px;
+  }
+
+  .sched-events-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sched-events-3 {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .sched-event {
+    padding: 5px 8px 6px;
+    border-left-width: 4px;
+  }
+
+  #content .body-content .sched-title {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+
+  #content .body-content .sched-who {
+    margin: 0;
+  }
+
+  #content .body-content .sched-desc {
+    margin: 2px 0 0;
+    line-height: 1.35;
+  }
 }

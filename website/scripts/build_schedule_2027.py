@@ -315,6 +315,13 @@ def main():
                       page, count=1, flags=re.S)
     if n != 1:
         raise SystemExit("SCHEDULE START/END markers not found in the page")
+    # Version date: when the spreadsheet was last saved
+    import datetime
+    saved = datetime.date.fromtimestamp(XLSX.stat().st_mtime)
+    version = f"{saved:%B} {saved.day}, {saved.year}"
+    page, n = re.subn(r'(<span class="sched-version">)[^<]*(</span>)', lambda m: m.group(1) + version + m.group(2), page)
+    if n != 1:
+        raise SystemExit("sched-version span not found in the page")
     PAGE.write_text(page, encoding="utf-8", newline="\n")
     print(f"Wrote {sum(len(d['events']) for d in days)} events over {len(days)} days to {PAGE}")
     write_non_dancers(days)
