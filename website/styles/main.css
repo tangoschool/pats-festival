@@ -1277,7 +1277,8 @@ img {
   #menu-drawer,
   #hero-image,
   #footer,
-  .sched-nav {
+  .sched-nav,
+  .button-row {
     display: none !important;
   }
 
@@ -1315,4 +1316,10 @@ ul.list-flush {
 a.btn-primary {
   display: inline-block;
   text-decoration: none;
+}
+
+/* A centered row holding a button, e.g. after a long list */
+.button-row {
+  text-align: center;
+  margin: 40px 0 10px;
 }
