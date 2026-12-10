@@ -1270,7 +1270,7 @@ img {
 @media print {
   @page {
     size: letter;
-    margin: 0.4in;
+    margin: 0.5in;
   }
 
   #header,
@@ -1340,7 +1340,7 @@ a.btn-primary {
    the same time kept side by side (the narrow page would otherwise stack them) */
 @media print {
   html, body {
-    font-size: 9.5px;
+    font-size: 13.5px;
   }
 
   #content .headline {
