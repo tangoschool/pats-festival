@@ -22,6 +22,10 @@ import re
 import subprocess
 from pathlib import Path
 
+from build_pricing_2027 import PASSES, SINGLES
+
+PRICES = [p for _, _, items in PASSES for *_, ps in items for p in ps] + [p for *_, ps in SINGLES for p in ps]
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.philadelphiatangofestival.com"
 NAME = "Philadelphia Tango Festival"
@@ -134,7 +138,17 @@ EVENT = {
         {"@type": "Person", "name": "Franco Luciani"},
         {"@type": "Person", "name": "Juan Villarreal"},
     ],
-    "offers": {"@type": "Offer", "url": REGISTER},
+    # Price range of every pass and ticket on the pricing page (all deadlines),
+    # so it stays right as the deadlines pass. Rerun after a price change.
+    "offers": {
+        "@type": "AggregateOffer",
+        "url": REGISTER,
+        "priceCurrency": "USD",
+        "lowPrice": min(PRICES),
+        "highPrice": max(PRICES),
+        "availability": "https://schema.org/InStock",
+        "validFrom": "2026-12-10",
+    },
 }
 
 START, END = "<!-- SEO START -->", "<!-- SEO END -->"
