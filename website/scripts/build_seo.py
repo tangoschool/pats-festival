@@ -71,7 +71,7 @@ PAGES = {
     "housing": ("Where to Stay",
                 "Where to stay for the Philadelphia Tango Festival: places to stay near the "
                 "Lithuanian Music Hall and around Philadelphia."),
-    "parking": ("Parking", "Parking for the Philadelphia Tango Festival at the Lithuanian Music Hall."),
+    "parking": ("Parking", "Parking for the Philadelphia Tango Festival at the Lithuanian Music Hall. Details will be posted closer to the festival."),
     "transportation": ("Transportation",
                        "Getting to the Philadelphia Tango Festival by bus, train and public transit "
                        "from New York, Washington, the suburbs and beyond."),
