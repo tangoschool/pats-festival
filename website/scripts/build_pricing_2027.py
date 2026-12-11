@@ -23,10 +23,10 @@ PASSES = [
     ("Festival Passes", "", [
         ("Full Festival Pass",
          "All festival activities, including both seminars. Full Pass holders should select their workshops in advance to save their space.",
-         "workshop", (600, 650, 700)),
+         "workshop", (625, 675, 725)),
         ("Everything But Seminars Pass",
          "All activities except those labeled “Seminar.”",
-         "workshop", (500, 550, 600)),
+         "workshop", (525, 575, 625)),
         ("Festival Half Pass",
          "All milongas, practicas, concerts, lectures and masterclasses, plus a choice of 6 workshops, which can include beginner classes. (Seminar sessions may not be chosen as workshops.)",
          "workshop", (450, 500, 550)),
