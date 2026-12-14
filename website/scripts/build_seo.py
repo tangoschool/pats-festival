@@ -102,6 +102,7 @@ NOINDEX = {
     "2019-registration", "complete-schedule-canceled-2020-festival",
     "early-arrival-event-bryn-mawr-film-institute",
     "covid-policies", "private-lessons", "Lithuanian-Community-Beginner-Pass",
+    "TSP-Records", "festival-theme-la-poesia-del-abrazo",
 }
 
 EVENT = {
