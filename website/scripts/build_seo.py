@@ -102,7 +102,9 @@ NOINDEX = {
     "2019-registration", "complete-schedule-canceled-2020-festival",
     "early-arrival-event-bryn-mawr-film-institute",
     "covid-policies", "private-lessons", "Lithuanian-Community-Beginner-Pass",
-    "TSP-Records", "festival-theme-la-poesia-del-abrazo",
+    "TSP-Records", "festival-theme-la-poesia-del-abrazo", "festival-theme-celebrating-Anibal-Troilo",
+    "amy-yang-and-kristin-balmer", "ines-muzzopappa-and-gaby-mataloni", "Juan-Villarreal-and-Patricio-Crom",
+    "matias-facio", "horacio-romo-pablo-agri-emiliano-messiez-trio", "tango-with-winnie-musicians",
 }
 
 EVENT = {
