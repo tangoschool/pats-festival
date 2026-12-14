@@ -110,7 +110,7 @@ PAGE_TEMPLATE = '''<!DOCTYPE html>
             2030 Frankford Avenue<br>
             Philadelphia, PA 19125<br>
             617-291-3798<br>
-            meredithklein@gmail.com
+            info@philadelphiatangofestival.com
           </div>
         </div>
         <div class="footer-column">
